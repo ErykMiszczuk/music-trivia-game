@@ -7,7 +7,7 @@ type Props = {
   title: string
   album: string
   cover: string
-  completed: QuestionDifficulty | undefined
+  completed: QuestionDifficulty | null
 }
 const props = defineProps<Props>()
 const completed = ref(props.completed)

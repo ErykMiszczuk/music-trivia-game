@@ -1,14 +1,18 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
-import type { Question, QuestionId } from '@/types/question'
+import type { Question } from '@/types/question'
 
-export const triviaStore = defineStore('trivia', () => {
-  const questions = ref(new Map<QuestionId, Question>())
+export const useTriviaStore = defineStore('trivia', () => {
+  const questions = ref(new Map<string, Question>())
 
   function loadTrivia(questionsToLoad: Question[]) {
     const questionEntries = questionsToLoad.map((question) => [question.id, question])
     questions.value = new Map(questionEntries)
+  }
+
+  function getQuestion(questionId: string) {
+    return questions.value.get(questionId)
   }
 
   function init() {
@@ -19,5 +23,6 @@ export const triviaStore = defineStore('trivia', () => {
     init,
     questions,
     loadTrivia,
+    getQuestion,
   }
 })

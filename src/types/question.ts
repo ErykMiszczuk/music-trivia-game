@@ -28,10 +28,6 @@ function extendRawQuestion(rawQuestion: RawQuestion): Question {
 }
 
 export function createQuestion(rawQuestion: unknown) {
-  try {
-    const parsedRawQuestion = parseRawQuestion(rawQuestion)
-    return extendRawQuestion(parsedRawQuestion)
-  } catch (e) {
-    throw e
-  }
+  const parsedRawQuestion = parseRawQuestion(rawQuestion)
+  return extendRawQuestion(parsedRawQuestion)
 }

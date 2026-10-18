@@ -3,9 +3,9 @@
     <slot name="app-header" />
   </UHeader>
   <main>
-    <Ucontainer>
+    <UContainer>
       <slot />
-    </Ucontainer>
+    </UContainer>
   </main>
   <UFooter>
     <slot name="app-footer" />

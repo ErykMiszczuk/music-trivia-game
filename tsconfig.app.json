@@ -5,7 +5,7 @@
   "compilerOptions": {
     // Extra safety for array and object lookups, but may have false positives.
     "noUncheckedIndexedAccess": true,
-    "module": "es6",
+    "module": "esnext",
 
     // Path mapping for cleaner imports.
     "paths": {

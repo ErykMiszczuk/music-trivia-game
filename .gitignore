@@ -53,4 +53,6 @@ auto-imports.d.ts
 components.d.ts
 
 # Questions data (might be binary and big)
-assets/questions
+src/assets/questions/**/*
+src/assets/questions/*
+

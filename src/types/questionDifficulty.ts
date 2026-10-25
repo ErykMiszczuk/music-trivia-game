@@ -1,6 +1,6 @@
 export enum QuestionDifficulty {
-  HARD = 3,
-  MEDIUM = 2,
-  EASY = 1,
-  DNF = 0,
+  HARD = 'HARD',
+  MEDIUM = 'MEDIUM',
+  EASY = 'EASY',
+  DNF = 'DNF',
 }

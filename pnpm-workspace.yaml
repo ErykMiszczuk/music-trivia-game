@@ -2,13 +2,13 @@ overrides:
   'typescript': 'npm:typescript-native-bridge@latest'
   vite: 'catalog:'
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@0.2.7
-  vite-plus: 0.2.7
+  vite: npm:@voidzero-dev/vite-plus-core@1.3.0
+  vite-plus: 1.3.0
 peerDependencyRules:
   allowAny:
     - vite
   allowedVersions:
     vite: '*'
 allowBuilds:
-  esbuild: set this to true or false
-  vue-demi: set this to true or false
+  esbuild: true
+  vue-demi: true

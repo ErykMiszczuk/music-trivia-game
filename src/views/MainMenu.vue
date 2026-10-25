@@ -21,9 +21,20 @@ function goToQuiz() {
 </script>
 
 <template>
-  <DefaultLayout>
-    <UButton @click="goToQuiz"> Start </UButton>
-  </DefaultLayout>
+  <UMain class="relative">
+    <img
+      src="@/assets/questions/start-background-2.jpg"
+      alt="Main menu background"
+      class="w-dvw"
+    />
+    <UButton
+      class="absolute right-20 bottom-20 rounded-4xl p-10 text-9xl"
+      size="xl"
+      @click="goToQuiz"
+    >
+      Start
+    </UButton>
+  </UMain>
 </template>
 
 <style scoped></style>

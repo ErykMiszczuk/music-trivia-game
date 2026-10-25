@@ -17,12 +17,7 @@ const question = triviaStore.getQuestion(questionId)
 
 <template>
   <DefaultLayout>
-    <TriviaMusicPlayer
-      :album="question?.id!"
-      :cover="question?.id!"
-      :completed="undefined"
-      :title="question?.id!"
-    />
+    <TriviaMusicPlayer v-bind="question!" />
   </DefaultLayout>
 </template>
 

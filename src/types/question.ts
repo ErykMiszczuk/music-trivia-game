@@ -1,29 +1,42 @@
 import * as v from 'valibot'
 
 import { QuestionDifficulty } from './questionDifficulty'
-import { parseRawQuestion, type RawQuestion } from './rawQuestion'
+import type { RawQuestion, Question } from './typesProxy'
 
-export const QuestionSchema = v.object({
+export const QuestionBaseSchema = v.object({
   id: v.string(),
   coverSrc: v.string(),
   originalSrc: v.string(),
-  dificulty: v.nullable(v.enum(QuestionDifficulty)),
+  title: v.string(),
+  album: v.string(),
+  sprite: v.object({
+    [QuestionDifficulty.HARD]: v.tuple([v.number(), v.number()]),
+    [QuestionDifficulty.MEDIUM]: v.tuple([v.number(), v.number()]),
+    [QuestionDifficulty.EASY]: v.tuple([v.number(), v.number()]),
+  }),
 })
 
-export type Question = v.InferOutput<typeof QuestionSchema>
+// export type RawQuestionBase = v.InferOutput<typeof QuestionBaseSchema>
+
+export function parseRawQuestion(rawQuestion: unknown) {
+  return v.parse(QuestionBaseSchema, rawQuestion)
+}
+
+export const QuestionSchema = v.object({
+  ...QuestionBaseSchema.entries,
+  difficulty: v.nullable(v.enum(QuestionDifficulty)),
+})
+
+// export type QuestionBase = v.InferOutput<typeof QuestionSchema>
 
 export function parseQuestion(rawQuestion: unknown) {
   return v.parse(QuestionSchema, rawQuestion)
 }
 
 function extendRawQuestion(rawQuestion: RawQuestion): Question {
-  const { id, coverSrc, originalSrc } = rawQuestion
-
   return {
-    id,
-    coverSrc,
-    originalSrc,
-    dificulty: null,
+    ...rawQuestion,
+    difficulty: null,
   }
 }
 

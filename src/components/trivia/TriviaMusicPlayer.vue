@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { Howl } from 'howler'
+import { computed, ref } from 'vue'
 
-import type { QuestionDifficulty } from '@/types/questionDifficulty'
+import type { Question } from '@/types/typesProxy'
 
-type Props = {
-  title: string
-  album: string
-  cover: string
-  completed: QuestionDifficulty | null
-}
-const props = defineProps<Props>()
-const completed = ref(props.completed)
+const props = defineProps<Question>()
+const completed = ref(props.difficulty)
+
+const soundManager = new Howl({
+  src: [props.coverSrc],
+})
+
+const altMessage = computed(() => `${props.title} : ${props.album}`)
 </script>
 
 <template>
@@ -25,8 +26,8 @@ const completed = ref(props.completed)
       />
       <img
         v-else
-        :src="props.cover"
-        :alt="props.title + ' : ' + props.album"
+        :src="props.title"
+        :alt="altMessage"
       />
 
       <div
@@ -48,6 +49,7 @@ const completed = ref(props.completed)
           size="xl"
           color="error"
           variant="solid"
+          @click="soundManager.play()"
         />
         <UButton
           icon="i-lucide-play"

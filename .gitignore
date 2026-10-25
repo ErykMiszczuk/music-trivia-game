@@ -56,3 +56,4 @@ components.d.ts
 src/assets/questions/**/*
 src/assets/questions/*
 
+.vitest/

@@ -2,7 +2,7 @@
 import { Howl } from 'howler'
 import { computed, ref } from 'vue'
 
-import type { Question } from '@/types/typesProxy'
+import type { Question } from '@/types/question'
 
 const props = defineProps<Question>()
 const completed = ref(props.difficulty)

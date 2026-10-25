@@ -8,6 +8,7 @@ export const useTriviaStore = defineStore('trivia', () => {
 
   function loadTrivia(questionsToLoad: Question[]) {
     const questionEntries = questionsToLoad.map((question) => [question.id, question])
+    // @ts-expect-error compiler error
     questions.value = new Map(questionEntries)
   }
 

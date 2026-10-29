@@ -7,7 +7,7 @@ export const QuestionBaseSchema = v.object({
   coverSrc: v.string(),
   originalSrc: v.string(),
   title: v.string(),
-  album: v.string(),
+  album: v.optional(v.string()),
   sprite: v.object({
     [QuestionDifficulty.HARD]: v.tuple([v.number(), v.number()]),
     [QuestionDifficulty.MEDIUM]: v.tuple([v.number(), v.number()]),
@@ -21,7 +21,7 @@ export type RawQuestion = {
   coverSrc: string
   originalSrc: string
   title: string
-  album: string
+  album?: string
   sprite: { HARD: [number, number]; MEDIUM: [number, number]; EASY: [number, number] }
 }
 
@@ -40,7 +40,7 @@ export type Question = {
   coverSrc: string
   originalSrc: string
   title: string
-  album: string
+  album?: string
   sprite: { HARD: [number, number]; MEDIUM: [number, number]; EASY: [number, number] }
   difficulty: QuestionDifficulty | null
 }

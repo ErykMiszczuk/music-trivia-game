@@ -4,20 +4,24 @@ import { ref } from 'vue'
 import type { Question } from '@/types/question'
 
 export const useTriviaStore = defineStore('trivia', () => {
-  const questions = ref(new Map<string, Question>())
+  const currentQuestionNumber = ref(0)
+  const questions = ref<Question[]>([])
 
   function loadTrivia(questionsToLoad: Question[]) {
-    const questionEntries = questionsToLoad.map((question) => [question.id, question])
-    // @ts-expect-error compiler error
-    questions.value = new Map(questionEntries)
+    questions.value = questionsToLoad
   }
 
-  function getQuestion(questionId: string) {
-    return questions.value.get(questionId)
+  function getQuestion(questionId: number) {
+    return questions.value.at(questionId - 1)
+  }
+
+  function isNextQuestion(questionId: number): boolean {
+    return questionId < questions.value.length
   }
 
   function init() {
-    questions.value = new Map()
+    currentQuestionNumber.value = 0
+    questions.value = []
   }
 
   return {
@@ -25,5 +29,6 @@ export const useTriviaStore = defineStore('trivia', () => {
     questions,
     loadTrivia,
     getQuestion,
+    isNextQuestion,
   }
 })

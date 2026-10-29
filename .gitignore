@@ -55,5 +55,6 @@ components.d.ts
 # Questions data (might be binary and big)
 src/assets/questions/**/*
 src/assets/questions/*
+public/assets
 
 .vitest/

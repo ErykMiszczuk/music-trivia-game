@@ -43,6 +43,7 @@ onUnmounted(() => {
     :src="currentAudio"
     @timeupdate="onTimeUpdate"
     controls
+    class="w-225"
   />
   <div v-if="value && playerRef">
     <div>Duration</div>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Howl } from 'howler'
-import { computed, onMounted, ref, toRaw } from 'vue'
+import { onBeforeUnmount, onMounted, onUpdated, ref, toRaw } from 'vue'
 
 import type { Question } from '@/types/question'
 import { QuestionDifficulty } from '@/types/questionDifficulty'
@@ -18,6 +18,7 @@ const emit = defineEmits<{
 }>()
 
 onMounted(() => {
+  isPlaying.value = false
   const sprite = toRaw(props.sprite)
   soundManager.value = new Howl({
     src: [props.coverSrc],
@@ -26,18 +27,36 @@ onMounted(() => {
   })
 })
 
-const altMessage = computed(() => `${props.title} : ${props.album}`)
+onUpdated(() => {
+  isPlaying.value = false
+  completed.value = null
+  currentDifficulty.value = QuestionDifficulty.HARD
+  const sprite = toRaw(props.sprite)
+  soundManager.value = new Howl({
+    src: [props.coverSrc],
+    sprite,
+    volume: 1,
+  })
+})
+
+onBeforeUnmount(() => {
+  isPlaying.value = false
+  soundManager.value = null
+})
+
+// const altMessage = computed(() => `${props.title} : ${props.album}`)
 
 function completeQuestion() {
   emit('update:questionCompleted')
-}
-
-function pausePart() {
-  if (isPlaying.value) soundManager.value.pause(currentDifficulty.value)
+  completed.value = currentDifficulty.value
 }
 
 function playPart(difficulty: QuestionDifficulty) {
-  pausePart()
+  if (isPlaying.value) {
+    soundManager.value.pause()
+    isPlaying.value = false
+    return
+  }
   currentDifficulty.value = difficulty
   soundManager.value.play(difficulty)
   emit('update:questionDifficulty', difficulty)
@@ -76,12 +95,13 @@ function dnf() {
         >
           ?
         </div>
-        <img
+        <div
           v-else
-          class="h-64 w-64"
-          :src="props.album"
-          :alt="altMessage"
-        />
+          class="flex h-64 w-64 items-center justify-center rounded-xl bg-mist-900/50 text-9xl text-mist-600"
+          @click="completeQuestion"
+        >
+          ✓
+        </div>
       </div>
 
       <div
@@ -91,14 +111,15 @@ function dnf() {
         <div class="audio-title font-bold">
           {{ props.title }}
         </div>
-        <div class="audio-album">
-          {{ props.album }}
-        </div>
       </div>
 
       <div class="play-buttons mt-4 grid grid-cols-3 grid-rows-1 gap-2">
         <UButton
-          icon="i-lucide-play"
+          :icon="
+            isPlaying === true && currentDifficulty === QuestionDifficulty.HARD
+              ? 'i-lucide-pause'
+              : 'i-lucide-play'
+          "
           class="pa-2 rounded-full"
           size="xl"
           color="error"
@@ -106,7 +127,11 @@ function dnf() {
           @click="playHardPart"
         />
         <UButton
-          icon="i-lucide-play"
+          :icon="
+            isPlaying === true && currentDifficulty === QuestionDifficulty.MEDIUM
+              ? 'i-lucide-pause'
+              : 'i-lucide-play'
+          "
           class="pa-2 rounded-full"
           size="xl"
           color="warning"
@@ -114,7 +139,11 @@ function dnf() {
           @click="playMediumPart"
         />
         <UButton
-          icon="i-lucide-play"
+          :icon="
+            isPlaying === true && currentDifficulty === QuestionDifficulty.EASY
+              ? 'i-lucide-pause'
+              : 'i-lucide-play'
+          "
           class="pa-2 rounded-full"
           size="xl"
           color="info"

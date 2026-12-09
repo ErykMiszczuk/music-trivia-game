@@ -11,7 +11,7 @@ const triviaStore = useTriviaStore()
 
 function goToQuiz() {
   const questions = QuizService.loadQuestions()
-  triviaStore.loadTrivia(questions)
+  triviaStore.loadTrivia(questions.reverse())
 
   const firstQuestion = questions[0]
   if (!firstQuestion) {

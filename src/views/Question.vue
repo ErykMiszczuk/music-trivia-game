@@ -1,54 +1,34 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import TriviaMusicPlayer from '@/components/trivia/TriviaMusicPlayer.vue'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useTriviaStore } from '@/stores/trivia'
-import { QuestionDifficulty } from '@/types/questionDifficulty'
 
 const router = useRouter()
 const route = useRoute()
 
-const questionIdUrlParam = route.params.id
-if (!questionIdUrlParam) throw new Error('Id URL Path parameter was not found')
-const questionId = Array.isArray(questionIdUrlParam) ? questionIdUrlParam[0] : questionIdUrlParam
-if (!questionId) throw new Error(`QuestionId is ${typeof questionId}`)
+// @ts-expect-error route typing is fine
+const questionId = computed(() => parseInt(route.params.id))
 
 const triviaStore = useTriviaStore()
-const question = triviaStore.getQuestion(parseInt(questionId))
-if (!question) {
-  console.error(`Question ${questionId} was not found`)
-  router.push('/complete')
-}
+const question = computed(() => triviaStore.getQuestion(questionId.value))
 
-const currentDifficulty = ref(QuestionDifficulty.HARD)
-const isNextQuestion = triviaStore.isNextQuestion(parseInt(questionId))
+watch(
+  () => question.value,
+  () => {
+    console.log(question.value)
+    if (question.value === undefined) {
+      console.error(`Question ${questionId} was not found`)
+      router.push('/complete')
+    }
+  },
+)
 
 function nextQuestion() {
-  router.push(`/question/${parseInt(questionId!)}`)
-}
-
-function complete() {
-  router.push('/complete')
-}
-
-function onQuestionCompleted() {
-  if (!question) return
-
-  question.difficulty = currentDifficulty.value
-}
-
-function onQuestionDNF() {
-  if (!question) return
-
-  question.difficulty = QuestionDifficulty.DNF
-}
-
-function onUpdateQuestionDifficulty(difficulty: QuestionDifficulty) {
-  if (!question) return
-
-  question.difficulty = difficulty
+  const nextQuestionId = questionId.value + 1
+  router.push(`/question/${nextQuestionId}`)
 }
 </script>
 
@@ -61,24 +41,10 @@ function onUpdateQuestionDifficulty(difficulty: QuestionDifficulty) {
       :cover-src="question?.coverSrc!"
       :title="question?.title!"
       :sprite="question?.sprite!"
-      @update:question-completed="onQuestionCompleted"
-      @update:question-d-n-f="onQuestionDNF"
-      @update:question-difficulty="onUpdateQuestionDifficulty"
     />
 
     <div class="mt-4 flex justify-center">
-      <UButton
-        v-if="isNextQuestion"
-        @click="nextQuestion"
-      >
-        Następne pytanie
-      </UButton>
-      <UButton
-        @click="complete"
-        v-else
-      >
-        Zakończ
-      </UButton>
+      <UButton @click="nextQuestion"> Następne pytanie </UButton>
     </div>
   </DefaultLayout>
 </template>

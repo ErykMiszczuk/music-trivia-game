@@ -1,6 +1,17 @@
 # music-trivia-game
 
-This template should help get you started developing with Vue 3 in Vite.
+Just a simple web app to create simple music trivia game because creating this in any Impress like slideshow program would require me to chop music files by hand and paste new files into proper slides. Which is tedious and error prone. Data oriented design is just more convenient for me.
+
+## FAQ
+
+1. Is this project finished?  
+   No. And it won't be since I decided to move to other things.
+2. Are you planning to release it for someone to play this game somewhere?  
+   No. I'm not planning to release it in playable state or in any state to be percise. You can only look at this source code.
+3. Is it green?  
+   Sadly not.
+4. If I decide to fork it and fix some things in this project, will you accept my fixes?  
+   Nope, project is dead and I'm not going to fix it or upgrade it.
 
 ## Recommended IDE Setup
 
